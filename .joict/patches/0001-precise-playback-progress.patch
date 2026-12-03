@@ -1,0 +1,39 @@
+From ea086fcaade78d5fba3a825a07c0cba47c8adaad Mon Sep 17 00:00:00 2001
+From: jorisdejosselin <joris@joict.nl>
+Date: Thu, 3 Dec 2026 13:17:06 +0100
+Subject: [PATCH] Keep the fraction when importing playback progress from Trakt
+
+Trakt reports playback progress as a percentage with decimals, but the
+conversion to ticks cast it to long before multiplying, which dropped the
+fraction. A pause at 65.89% resumed at 65%: up to 1% early, about 30 s on an
+episode and over a minute on a film. Multiply first and round to the nearest
+tick.
+---
+ Trakt/ScheduledTasks/SyncFromTraktTask.cs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/Trakt/ScheduledTasks/SyncFromTraktTask.cs b/Trakt/ScheduledTasks/SyncFromTraktTask.cs
+index fd12f04..96b1305 100644
+--- a/Trakt/ScheduledTasks/SyncFromTraktTask.cs
++++ b/Trakt/ScheduledTasks/SyncFromTraktTask.cs
+@@ -383,7 +383,7 @@ bool Changed(bool relevant, string stored, string current)
+ 
+                         var runtimeTicks = movie.GetRunTimeTicksForPlayState();
+                         var traktPlaybackTicks = runtimeTicks != 0
+-                            ? (long)matchedPausedMovie.Progress * runtimeTicks / 100L
++                            ? (long)Math.Round(matchedPausedMovie.Progress / 100.0 * runtimeTicks)
+                             : 0;
+ 
+                         userData.PlaybackPositionTicks = traktPlaybackTicks;
+@@ -556,7 +556,7 @@ bool Changed(bool relevant, string stored, string current)
+ 
+                         var runtimeTicks = episode.GetRunTimeTicksForPlayState();
+                         var traktPlaybackTicks = runtimeTicks != 0
+-                            ? (long)matchedPausedEpisode.Progress * runtimeTicks / 100L
++                            ? (long)Math.Round(matchedPausedEpisode.Progress / 100.0 * runtimeTicks)
+                             : 0;
+ 
+                         userData.PlaybackPositionTicks = traktPlaybackTicks;
+-- 
+2.56.0
+
