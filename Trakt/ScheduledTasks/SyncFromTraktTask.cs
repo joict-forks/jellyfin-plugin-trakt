@@ -383,7 +383,7 @@ public class SyncFromTraktTask : IScheduledTask
 
                         var runtimeTicks = movie.GetRunTimeTicksForPlayState();
                         var traktPlaybackTicks = runtimeTicks != 0
-                            ? (long)matchedPausedMovie.Progress * runtimeTicks / 100L
+                            ? (long)Math.Round(matchedPausedMovie.Progress / 100.0 * runtimeTicks)
                             : 0;
 
                         userData.PlaybackPositionTicks = traktPlaybackTicks;
@@ -556,7 +556,7 @@ public class SyncFromTraktTask : IScheduledTask
 
                         var runtimeTicks = episode.GetRunTimeTicksForPlayState();
                         var traktPlaybackTicks = runtimeTicks != 0
-                            ? (long)matchedPausedEpisode.Progress * runtimeTicks / 100L
+                            ? (long)Math.Round(matchedPausedEpisode.Progress / 100.0 * runtimeTicks)
                             : 0;
 
                         userData.PlaybackPositionTicks = traktPlaybackTicks;
