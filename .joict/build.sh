@@ -36,7 +36,7 @@ cp "$out/publish/Trakt.dll" "$out/package/"
 cat > "$out/package/meta.json" <<EOF
 {
     "category": "$(field category)",
-    "changelog": "Upstream ${base} with the patches in github.com/jorisdejosselin/jellyfin-plugin-trakt, branch joict.",
+    "changelog": "Upstream ${base} with the patches in github.com/joict-forks/jellyfin-plugin-trakt, branch joict.",
     "description": "$(field overview)",
     "guid": "$(field guid)",
     "imageUrl": "$(field imageUrl)",

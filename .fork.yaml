@@ -1,0 +1,13 @@
+# Managed by fork-keeper. Schema: https://github.com/jorisdejosselin/fork-keeper/blob/main/schema/fork.schema.json
+upstream: jellyfin/jellyfin-plugin-trakt
+why: >-
+  Upstream truncates Trakt playback progress to whole percents (65.89 % becomes
+  65 %), so Jellyfin resumes an episode up to ~30 s early. Our patch keeps the
+  fraction.
+tags: '^v[0-9]+$'
+patches:
+  - file: 0001-precise-playback-progress.patch
+    why: Keep the fraction when importing playback progress from Trakt, so resume positions match Plex.
+consumers:
+  - where: home2673923/automation:argocd/mediaoperator/values.yaml
+    what: release zip, installed by the Jellyfin init container (TRAKT_TAG)
